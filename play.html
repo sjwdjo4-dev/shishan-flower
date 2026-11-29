@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>拾善花店｜正在開啟遊戲</title><style>body{margin:0;background:#fcf5e8;color:#416c50;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}main{padding:24px}a{color:#416c50}h1{font-size:24px}</style></head><body><main><h1>拾善花店</h1><p>正在開啟遊戲…</p><a id="continue" href="./index.html">若未自動開啟，請點這裡</a></main><script>
+function freshGameURL(href,now,nonce){
+  const source=new URL(href),target=new URL('./index.html',source);
+  target.search=source.search;
+  target.searchParams.delete('v');
+  target.searchParams.delete('_updated');
+  target.searchParams.set('_entry',String(now)+'-'+nonce);
+  target.hash=source.hash;
+  return target.href;
+}
+function openGame(){
+  const url=freshGameURL(location.href,Date.now(),Math.random().toString(36).slice(2));
+  document.getElementById('continue').href=url;
+  location.replace(url);
+}
+openGame();
+window.addEventListener('pageshow',event=>{if(event.persisted)openGame()});
+</script></body></html>
